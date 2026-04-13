@@ -1,4 +1,4 @@
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement
+﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement
 
 Partial Class frmProduct
 
@@ -18,7 +18,7 @@ Partial Class frmProduct
             cboNhomHang.ValueMember = "Id"
             cboNhomHang.SelectedIndex = -1
 
-            ' Populate units (adjust as needed)
+
             cboDonVi.Items.Clear()
             cboDonVi.Items.AddRange(New String() {"Cái", "Chiếc", "Kg", "Hộp", "Thùng"})
             cboDonVi.SelectedIndex = -1
@@ -43,7 +43,7 @@ Partial Class frmProduct
 
     Private Sub btnThem_Click(sender As Object, e As EventArgs) Handles btnThem.Click
         Try
-            ' Basic validation
+
             If String.IsNullOrWhiteSpace(txtMaHang.Text) Then
                 MessageBox.Show("Vui lòng nhập mã hàng")
                 Return
@@ -178,7 +178,7 @@ Partial Class frmProduct
         If cboNhomHang.DataSource IsNot Nothing Then cboNhomHang.SelectedIndex = -1
         cboDonVi.SelectedIndex = -1
         txtSearch.Clear()
-        ' clear new category inputs as well
+
         If txtCategoryName IsNot Nothing Then txtCategoryName.Clear()
         If txtCategoryDesc IsNot Nothing Then txtCategoryDesc.Clear()
     End Sub
@@ -193,7 +193,7 @@ Partial Class frmProduct
             Return
         End If
 
-        ' Read Id
+
         Try
             If dgvProduct.Columns.Contains("Id") Then
                 Dim idx = dgvProduct.Columns("Id").Index
@@ -218,7 +218,7 @@ Partial Class frmProduct
             selectedProductId = Guid.Empty
         End Try
 
-        ' Populate fields
+
         Try
             If dgvProduct.Columns.Contains("Product_Code") Then
                 Dim idx = dgvProduct.Columns("Product_Code").Index
@@ -244,7 +244,7 @@ Partial Class frmProduct
                         Dim gid As Guid = Guid.Parse(c.Value.ToString())
                         If cboNhomHang.DataSource IsNot Nothing Then cboNhomHang.SelectedValue = gid
                     Catch
-                        ' ignore
+
                     End Try
                 Else
                     If cboNhomHang.DataSource IsNot Nothing Then cboNhomHang.SelectedIndex = -1
@@ -261,7 +261,7 @@ Partial Class frmProduct
                 cboDonVi.Text = String.Empty
             End If
         Catch
-            ' ignore
+
         End Try
     End Sub
 
@@ -305,7 +305,7 @@ Partial Class frmProduct
             MessageBox.Show("Thêm nhóm thành công")
             LoadCategories()
 
-            ' select new category if available
+
             Try
                 If cboNhomHang.DataSource IsNot Nothing Then
                     cboNhomHang.SelectedValue = cat.Id
@@ -345,18 +345,18 @@ Partial Class frmProduct
             If dgvProduct.Columns.Contains("Export_Price") Then dgvProduct.Columns("Export_Price").HeaderText = "Giá xuất"
             If dgvProduct.Columns.Contains("Created_At") Then dgvProduct.Columns("Created_At").HeaderText = "Ngày tạo"
         Catch
-            ' ignore
+
         End Try
     End Sub
 
-    ' Draw colored rounded border for tblMain (#334155)
+
     Private Sub tblMain_Paint(sender As Object, e As PaintEventArgs) Handles tblMain.Paint
         Try
             Dim g = e.Graphics
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias
 
             Dim r As New System.Drawing.Rectangle(1, 1, Math.Max(0, tblMain.Width - 3), Math.Max(0, tblMain.Height - 3))
-            Dim borderColor As System.Drawing.Color = System.Drawing.Color.FromArgb(96, 165, 250) ' #60A5FA
+            Dim borderColor As System.Drawing.Color = System.Drawing.Color.FromArgb(96, 165, 250)
             Dim radius As Integer = 8
 
             Using path As New System.Drawing.Drawing2D.GraphicsPath()
@@ -366,14 +366,14 @@ Partial Class frmProduct
                 path.AddArc(r.X, r.Bottom - radius, radius, radius, 90, 90)
                 path.CloseFigure()
 
-                ' Use a thin pen (0.5 px) for subtle border
+
                 Using pen As New System.Drawing.Pen(borderColor, 0.5F)
                     pen.Alignment = System.Drawing.Drawing2D.PenAlignment.Inset
                     g.DrawPath(pen, path)
                 End Using
             End Using
         Catch
-            ' ignore painting errors
+
         End Try
     End Sub
 

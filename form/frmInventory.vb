@@ -1,4 +1,4 @@
-Imports System.Linq
+﻿Imports System.Linq
 
 Public Class frmInventory
 
@@ -43,14 +43,14 @@ Public Class frmInventory
                 }
                                              End Function).ToList()
 
-            ' ensure grid will auto-generate columns from the anonymous type and remove any existing design-time columns
+
             dgvInventory.AutoGenerateColumns = True
             dgvInventory.Columns.Clear()
 
-            ' bind
+
             dgvInventory.DataSource = display
 
-            ' ensure formatting runs after binding completes
+
             Try
                 RemoveHandler dgvInventory.DataBindingComplete, AddressOf dgvInventory_DataBindingComplete
             Catch
@@ -59,7 +59,7 @@ Public Class frmInventory
 
             dgvInventory.Refresh()
 
-            ' fallback: if no columns created (empty result), create expected columns so headers are visible
+
             If dgvInventory.Columns.Count = 0 Then
                 Try
                     Dim colCode As New DataGridViewTextBoxColumn()
@@ -166,7 +166,7 @@ Public Class frmInventory
                     Return
                 End If
 
-                ' create new inventory record
+
                 Dim invNew As New Inventory()
                 invNew.Id = Guid.NewGuid()
                 invNew.Product_Id = prodId
@@ -175,7 +175,7 @@ Public Class frmInventory
 
                 repo.Insert(Of Inventory)(invNew)
 
-                ' create transaction
+
                 Dim trans As New Inventory_Transaction()
                 trans.Id = Guid.NewGuid()
                 trans.Product_Id = prodId
@@ -234,9 +234,6 @@ Public Class frmInventory
     Private Sub dgvInventory_DataBindingComplete(sender As Object, e As DataGridViewBindingCompleteEventArgs)
         Try
             FormatInventoryGrid()
-            ' Avoid calling AutoResizeColumns() here — with AutoSizeColumnsMode=Fill
-            ' calling AutoResizeColumns resets column widths unexpectedly when data changes.
-            ' We keep Fill mode and enforce a minimum width for the Last_Updated column below.
         Catch
         End Try
     End Sub
@@ -256,11 +253,10 @@ Public Class frmInventory
             If dgvInventory.Columns.Contains("Last_Updated") Then dgvInventory.Columns("Last_Updated").HeaderText = "Cập nhật lần cuối"
             If dgvInventory.Columns.Contains("Last_Updated") Then
                 dgvInventory.Columns("Last_Updated").HeaderText = "Cập nhật lần cuối"
-                ' ensure the last updated column has a reasonable minimum width so refresh/search doesn't shrink it
                 dgvInventory.Columns("Last_Updated").MinimumWidth = 150
             End If
         Catch
-            ' ignore
+
         End Try
     End Sub
 

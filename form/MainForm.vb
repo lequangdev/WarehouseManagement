@@ -1,8 +1,8 @@
 ﻿Public Class MainForm
 
-    ' Colors used for active/inactive header buttons
-    Private ReadOnly activeBack As Color = Color.FromArgb(96, 165, 250) ' light blue
-    Private ReadOnly inactiveBack As Color = Color.FromArgb(30, 36, 50) ' dark
+
+    Private ReadOnly activeBack As Color = Color.FromArgb(96, 165, 250)
+    Private ReadOnly inactiveBack As Color = Color.FromArgb(30, 36, 50)
 
     Private Sub SetActiveButton(active As Button)
         Try
@@ -16,10 +16,10 @@
                 End If
                 b.Invalidate()
             Next
-            ' repaint header background for glow effect
+
             If headerPanel IsNot Nothing Then headerPanel.Invalidate()
         Catch
-            ' ignore errors
+
         End Try
     End Sub
 
@@ -33,7 +33,7 @@
     End Sub
 
     Private Function OpenChildContent(Of T As Form)() As T
-        ' If an instance of T already exists in contentPanel, bring to front
+
         For Each f In contentPanel.Controls.OfType(Of Form)()
             If TypeOf f Is T Then
                 f.BringToFront()
@@ -43,7 +43,7 @@
             End If
         Next
 
-        ' otherwise create new form and host inside contentPanel
+
         Dim instance As T = Activator.CreateInstance(Of T)()
         instance.TopLevel = False
         instance.FormBorderStyle = FormBorderStyle.None
@@ -57,7 +57,7 @@
     Private Sub menuHangHoa_Click(sender As Object, e As EventArgs) Handles menuHangHoa.Click, btnProducts.Click
         Dim f = OpenChildContent(Of frmProduct)()
 
-        ' highlight button
+
         If TypeOf sender Is Button Then
             SetActiveButton(DirectCast(sender, Button))
         Else
@@ -123,28 +123,28 @@
 
         If Session.CurrentUser.role = "staff" Then
 
-            'ẩn các chức năng admin -> ẩn các nút header tương ứng
+
             If btnProducts IsNot Nothing Then btnProducts.Visible = False
             If btnSuppliers IsNot Nothing Then btnSuppliers.Visible = False
             If btnCustomers IsNot Nothing Then btnCustomers.Visible = False
             If btnStatistics IsNot Nothing Then btnStatistics.Visible = False
         End If
 
-        ' Style header and header buttons
+
         Try
             StyleHeader()
         Catch
         End Try
 
-        ' Ensure contentPanel visible
+
         If contentPanel IsNot Nothing Then contentPanel.BringToFront()
 
-        ' Automatically open the product form when MainForm starts
+
         Try
             Dim prod = OpenChildContent(Of frmProduct)()
             SetActiveButton(btnProducts)
         Catch
-            ' ignore errors on startup
+
         End Try
     End Sub
 
@@ -153,14 +153,14 @@
     End Sub
 
     Private Sub MainForm_MdiChildActivate(sender As Object, e As EventArgs) Handles Me.MdiChildActivate
-        ' keep MDI handlers for compatibility but contentPanel hosts forms
+
     End Sub
 
-    ' --- Styling helpers ---
+
     Private Sub StyleHeader()
         If headerPanel Is Nothing Then Return
 
-        ' custom paint header gradient
+
         AddHandler headerPanel.Paint, AddressOf HeaderPanel_Paint
         AddHandler headerPanel.Resize, AddressOf HeaderPanel_Resize
 
@@ -176,16 +176,16 @@
             b.Font = New Font("Segoe UI Semibold", 9.0!, FontStyle.Bold)
             b.Padding = New Padding(10, 6, 10, 6)
             b.Cursor = Cursors.Hand
-            ' owner-draw
+
             AddHandler b.Paint, AddressOf DrawHeaderButton
             AddHandler b.Resize, AddressOf HeaderButton_Resize
         Next
 
         headerPanel.Padding = New Padding(16)
         AdjustHeaderButtonMargins()
-        ' ensure header is top of controls so it remains visible
+
         headerPanel.BringToFront()
-        ' ensure content panel is behind header
+
         If contentPanel IsNot Nothing Then contentPanel.SendToBack()
     End Sub
 
@@ -195,12 +195,12 @@
             g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
             Dim rect = headerPanel.ClientRectangle
 
-            ' dark gradient background
+
             Using brush As New Drawing.Drawing2D.LinearGradientBrush(rect, Color.FromArgb(15, 23, 42), Color.FromArgb(25, 35, 58), Drawing2D.LinearGradientMode.Horizontal)
                 g.FillRectangle(brush, rect)
             End Using
 
-            ' subtle rounded glow behind active button(s)
+
             For Each ctl In headerPanel.Controls
                 Dim b = TryCast(ctl, Button)
                 If b IsNot Nothing AndAlso b.Tag IsNot Nothing AndAlso CBool(b.Tag) = True Then
@@ -239,7 +239,7 @@
         Dim rect = b.ClientRectangle
         rect.Inflate(-2, -4)
 
-        ' compute radius safely
+
         Dim inner As Integer = Math.Min(rect.Height, rect.Width) \ 2
         Dim radius As Integer = Math.Min(20, inner)
 
@@ -260,7 +260,7 @@
                     g.DrawPath(pen, path)
                 End Using
             Else
-                ' inactive pill with subtle border and inner gradient
+
                 Using brush As New Drawing2D.LinearGradientBrush(rect, Color.FromArgb(34, 41, 56), Color.FromArgb(24, 30, 45), Drawing2D.LinearGradientMode.Vertical)
                     g.FillPath(brush, path)
                 End Using
@@ -269,7 +269,7 @@
                 End Using
             End If
 
-            ' draw text centered
+
             TextRenderer.DrawText(g, b.Text, b.Font, rect, b.ForeColor, TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter)
         End Using
     End Sub
@@ -289,11 +289,11 @@
     Private Sub BtnLogout_Click(sender As Object, e As EventArgs) Handles BtnLogout.Click
         If MessageBox.Show("Bạn có muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
 
-            ' Mở lại form login
+
             Dim login As New frmUserLogin()
             login.Show()
 
-            ' Đóng form hiện tại (MainForm)
+
             Me.Close()
         End If
     End Sub

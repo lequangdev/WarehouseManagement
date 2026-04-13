@@ -1,4 +1,4 @@
-Imports System.Data
+﻿Imports System.Data
 Imports System.Security.Policy
 Imports System.Text
 Imports System.Windows.Forms.DataVisualization.Charting
@@ -15,10 +15,10 @@ Public Class frmStatistics
         dtpFrom.Value = New DateTime(DateTime.Now.Year, DateTime.Now.Month, 1)
         UpdateImportExportFilterVisibility()
         Try
-            ' Generate default report (Doanh thu) on load
+
             btnGenerate.PerformClick()
         Catch
-            ' ignore
+
         End Try
     End Sub
 
@@ -41,23 +41,23 @@ Public Class frmStatistics
                     dgvReport.DataSource = revResult.Details
                     FormatReportGrid()
 
-                    ' Tổng doanh thu
+
                     pnlFooter.Visible = True
                     lblTotalRevenue.Visible = True
                     lblTotalRevenue.Text = "Tổng doanh thu: " & revResult.TotalRevenue.ToString("N0")
                     lblTotalImport.Visible = False
                     lblTotalExport.Visible = False
 
-                    ' Tạo bảng doanh thu theo ngày
+
                     Dim dtChart As DataTable = revResult.Details.DefaultView.ToTable()
 
-                    Dim dateColumnName As String = "Ngày"   ' <-- thay bằng tên cột thật của bạn
+                    Dim dateColumnName As String = "Ngày"
 
                     Dim dtRevenueByDate = dtChart.AsEnumerable().
                     GroupBy(Function(r) Convert.ToDateTime(r(dateColumnName)).Date).
                     Select(Function(g) New With {
                         .Ngay = g.Key,
-                        .DoanhThu = g.Sum(Function(x) Convert.ToDecimal(x("Tổng Giá")))   ' hoặc tên cột thành tiền
+                        .DoanhThu = g.Sum(Function(x) Convert.ToDecimal(x("Tổng Giá")))
                     }).ToList()
 
                     Dim chartTable As New DataTable()
@@ -74,7 +74,7 @@ Public Class frmStatistics
                     dt = repo.GetInventory()
                     dgvReport.DataSource = dt
                     FormatReportGrid()
-                    ' Ensure product name column header and position for inventory report
+
                     Try
                         If dgvReport.Columns.Contains("ProductName") Then
                             dgvReport.Columns("ProductName").HeaderText = "Tên sản phẩm"
@@ -87,7 +87,7 @@ Public Class frmStatistics
                             dgvReport.Columns("Tên hàng").DisplayIndex = 0
                         End If
                     Catch
-                        ' ignore any errors adjusting columns
+
                     End Try
                     pnlFooter.Visible = False
                     pnlChart.Visible = False
@@ -161,19 +161,19 @@ Public Class frmStatistics
         chart.ChartAreas.Add(chartArea)
         Dim series As New Series()
         series.ChartType = SeriesChartType.Column
-        ' Use gold color for price/amount columns
+
         series.Color = Color.Gold
         series.IsValueShownAsLabel = True
         series.IsXValueIndexed = True
 
         For Each row As DataRow In dt.Rows
             series.Points.AddXY(row(xColumn).ToString(), Convert.ToDouble(row(yColumn)))
-            ' set label and point color to gold for clarity
+
             Try
                 series.Points(series.Points.Count - 1).Color = Color.Gold
                 series.Points(series.Points.Count - 1).LabelForeColor = Color.Gold
             Catch
-                ' ignore if styling not supported
+
             End Try
         Next
 
@@ -190,7 +190,7 @@ Public Class frmStatistics
     End Sub
 
     Private Sub RenderImportExportChart(dt As DataTable)
-        ' Show the import-export table in panel as a preview
+
         pnlChart.Controls.Clear()
 
         Dim preview As New DataGridView()
@@ -211,7 +211,7 @@ Public Class frmStatistics
     Private Sub ExportDataGridViewToCsv(dgv As DataGridView, filePath As String)
         Dim sb As New StringBuilder()
 
-        ' headers
+
         Dim headers = dgv.Columns.Cast(Of DataGridViewColumn)().Select(Function(c) EscapeCsv(c.HeaderText))
         sb.AppendLine(String.Join(",", headers))
 
@@ -238,7 +238,7 @@ Public Class frmStatistics
         Try
             If dgvReport.DataSource Is Nothing Then Return
 
-            ' hide common id columns
+
             If dgvReport.Columns.Contains("Id") Then dgvReport.Columns("Id").Visible = False
             If dgvReport.Columns.Contains("id") Then dgvReport.Columns("id").Visible = False
             If dgvReport.Columns.Contains("ProductId") Then dgvReport.Columns("ProductId").Visible = False
@@ -246,7 +246,7 @@ Public Class frmStatistics
             If dgvReport.Columns.Contains("InventoryId") Then dgvReport.Columns("InventoryId").Visible = False
             If dgvReport.Columns.Contains("ProductId") Then dgvReport.Columns("ProductId").Visible = False
 
-            ' localize headers when possible
+
             If dgvReport.Columns.Contains("ReportDate") Then dgvReport.Columns("ReportDate").HeaderText = "Ngày"
             If dgvReport.Columns.Contains("TotalRevenue") Then dgvReport.Columns("TotalRevenue").HeaderText = "Doanh thu"
             If dgvReport.Columns.Contains("Sản phẩm") Then dgvReport.Columns("Sản phẩm").HeaderText = "Sản phẩm"
@@ -256,9 +256,9 @@ Public Class frmStatistics
             If dgvReport.Columns.Contains("Tổng nhập") Then dgvReport.Columns("Tổng nhập").HeaderText = "Tổng nhập"
             If dgvReport.Columns.Contains("Tổng xuất") Then dgvReport.Columns("Tổng xuất").HeaderText = "Tổng xuất"
 
-            ' if columns already have Vietnamese names from DataTable, leave them
 
-            ' Remove shared partner columns when not needed (e.g., Doanh thu or Tồn kho)
+
+
             Try
                 If Not (dgvReport.Columns.Contains("Nhà cung cấp") Or dgvReport.Columns.Contains("Khách hàng") Or dgvReport.Columns.Contains("Loại")) Then
                     If dgvReport.Columns.Contains("DoiTac") Then
@@ -269,13 +269,13 @@ Public Class frmStatistics
                     End If
                 End If
             Catch
-                ' ignore
+
             End Try
 
-            ' For Import-Export reports: create shared partner columns (Đối tác / SĐT) and populate them
+
             Try
                 If dgvReport.Columns.Contains("Loại") And (dgvReport.Columns.Contains("Nhà cung cấp") Or dgvReport.Columns.Contains("Khách hàng")) Then
-                    ' Add shared columns if not exist
+
                     If Not dgvReport.Columns.Contains("DoiTac") Then
                         Dim col As New DataGridViewTextBoxColumn()
                         col.Name = "DoiTac"
@@ -291,7 +291,7 @@ Public Class frmStatistics
                         dgvReport.Columns.Add(colp)
                     End If
 
-                    ' populate values per row
+
                     For Each r As DataGridViewRow In dgvReport.Rows
                         If r.IsNewRow Then Continue For
                         Try
@@ -309,17 +309,17 @@ Public Class frmStatistics
                             r.Cells("DoiTac").Value = partner
                             r.Cells("DoiTacPhone").Value = phone
                         Catch
-                            ' ignore per-row errors
+
                         End Try
                     Next
 
-                    ' hide the original specific columns
+
                     If dgvReport.Columns.Contains("Nhà cung cấp") Then dgvReport.Columns("Nhà cung cấp").Visible = False
                     If dgvReport.Columns.Contains("SĐT nhà cung cấp") Then dgvReport.Columns("SĐT nhà cung cấp").Visible = False
                     If dgvReport.Columns.Contains("Khách hàng") Then dgvReport.Columns("Khách hàng").Visible = False
                     If dgvReport.Columns.Contains("SĐT khách hàng") Then dgvReport.Columns("SĐT khách hàng").Visible = False
 
-                    ' place the shared columns near the end or after Thành tiền
+
                     Try
                         Dim idx As Integer = -1
                         If dgvReport.Columns.Contains("Thành tiền") Then idx = dgvReport.Columns("Thành tiền").Index
@@ -331,10 +331,10 @@ Public Class frmStatistics
                     End Try
                 End If
             Catch
-                ' ignore
+
             End Try
         Catch
-            ' ignore
+
         End Try
     End Sub
 

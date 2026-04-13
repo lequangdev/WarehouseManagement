@@ -1,4 +1,4 @@
-Imports System.Linq
+﻿Imports System.Linq
 
 Public Class frmImportOrder
 
@@ -64,7 +64,6 @@ Public Class frmImportOrder
                 Return
             End If
 
-            ' check existing item
             Dim existing = items.FirstOrDefault(Function(i) i.Product_Id = prodId)
             If existing IsNot Nothing Then
                 existing.Quantity += Convert.ToInt32(numQuantity.Value)
@@ -151,7 +150,7 @@ Public Class frmImportOrder
                 det.Import_Order_Id = order.Id
                 repo.Insert(Of Import_Order_Detail)(det)
 
-                ' Update inventory
+
                 Dim inventories = repo.GetAll(Of Inventory)()
                 Dim inv = inventories.FirstOrDefault(Function(x) x.Product_Id = det.Product_Id)
                 If inv Is Nothing Then
@@ -231,7 +230,7 @@ Public Class frmImportOrder
                 detId = CType(idObj, Guid)
             Else
                 If Guid.TryParse(idObj.ToString(), detId) = False Then
-                    ' try parse product id and remove by product
+
                     Dim prodId As Guid
                     If Guid.TryParse(idObj.ToString(), prodId) Then
                         Dim item = items.FirstOrDefault(Function(d) d.Product_Id = prodId)
@@ -277,11 +276,11 @@ Public Class frmImportOrder
                                          Dim top As Integer = 40
                                          Dim lineHeight As Integer = CInt(fontNormal.GetHeight(g) + 6)
 
-                                         ' Title
+
                                          g.DrawString("PHIẾU NHẬP KHO", fontTitle, Brushes.Black, left, top)
                                          top += lineHeight * 2
 
-                                         ' Supplier and Date
+
                                          Dim supplierName As String = ""
                                          Try
                                              If cboSupplier.SelectedValue IsNot Nothing Then
@@ -296,7 +295,7 @@ Public Class frmImportOrder
                                          g.DrawString($"Ngày: {dtpDate.Value.ToShortDateString()}", fontNormal, Brushes.Black, left + 400, top)
                                          top += lineHeight * 2
 
-                                         ' Table header
+
                                          g.DrawString("STT", fontHeader, Brushes.Black, left, top)
                                          g.DrawString("Sản phẩm", fontHeader, Brushes.Black, left + 40, top)
                                          g.DrawString("Số lượng", fontHeader, Brushes.Black, left + 380, top)
@@ -304,7 +303,7 @@ Public Class frmImportOrder
                                          g.DrawString("Thành tiền", fontHeader, Brushes.Black, left + 580, top)
                                          top += lineHeight
 
-                                         ' Items
+
                                          Dim idx As Integer = 1
                                          For Each det In items
                                              Dim p = products.FirstOrDefault(Function(x) x.Id = det.Product_Id)
@@ -350,7 +349,7 @@ Public Class frmImportOrder
             If dgvOrderItems.Columns.Contains("UnitPrice") Then dgvOrderItems.Columns("UnitPrice").HeaderText = "Đơn giá"
             If dgvOrderItems.Columns.Contains("TotalPrice") Then dgvOrderItems.Columns("TotalPrice").HeaderText = "Thành tiền"
         Catch
-            ' ignore
+
         End Try
     End Sub
 

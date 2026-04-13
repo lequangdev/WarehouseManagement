@@ -1,4 +1,4 @@
-Imports System.Linq
+﻿Imports System.Linq
 
 Public Class frmExportOrder
 
@@ -64,7 +64,7 @@ Public Class frmExportOrder
             Dim available As Integer = 0
             If inv IsNot Nothing Then available = inv.Quantity
 
-            ' subtract quantities already in current items list for this product
+
             Dim reserved As Integer = items.Where(Function(d) d.Product_Id = prodId).Sum(Function(d) d.Quantity)
             available -= reserved
 
@@ -116,7 +116,7 @@ Public Class frmExportOrder
                 Return
             End If
 
-            ' check existing in items
+
             Dim existing = items.FirstOrDefault(Function(i) i.Product_Id = prodId)
             If existing IsNot Nothing Then
                 existing.Quantity += qtyToAdd
@@ -168,7 +168,7 @@ Public Class frmExportOrder
                 detId = CType(idObj, Guid)
             Else
                 If Guid.TryParse(idObj.ToString(), detId) = False Then
-                    ' try parse product id and remove by product
+
                     Dim prodId As Guid
                     If Guid.TryParse(idObj.ToString(), prodId) Then
                         Dim item = items.FirstOrDefault(Function(d) d.Product_Id = prodId)
@@ -244,7 +244,7 @@ Public Class frmExportOrder
 
             Dim repo As New Repository()
 
-            ' re-check inventory availability to avoid race conditions
+
             Dim inventories = repo.GetAll(Of Inventory)()
             For Each det In items
                 Dim inv = inventories.FirstOrDefault(Function(i) i.Product_Id = det.Product_Id)
@@ -265,7 +265,7 @@ Public Class frmExportOrder
 
             repo.Insert(Of Export_Order)(order)
 
-            ' apply changes
+
             For Each det In items
                 det.Export_Order_Id = order.Id
                 repo.Insert(Of Export_Order_Detail)(det)
@@ -274,7 +274,7 @@ Public Class frmExportOrder
                 Dim inv = inventoriesNow.FirstOrDefault(Function(x) x.Product_Id = det.Product_Id)
                 If inv Is Nothing Then
                     MessageBox.Show("Không tìm thấy bản ghi tồn kho cho sản phẩm: " & det.Product_Id.ToString())
-                    ' optionally rollback not implemented
+
                     Return
                 End If
 
@@ -334,11 +334,11 @@ Public Class frmExportOrder
                                          Dim top As Integer = 40
                                          Dim lineHeight As Integer = CInt(fontNormal.GetHeight(g) + 6)
 
-                                         ' Title
+
                                          g.DrawString("PHIẾU XUẤT KHO", fontTitle, Brushes.Black, left, top)
                                          top += lineHeight * 2
 
-                                         ' Customer and Date
+
                                          Dim customerName As String = ""
                                          Try
                                              If cboCustomer.SelectedValue IsNot Nothing Then
@@ -353,7 +353,7 @@ Public Class frmExportOrder
                                          g.DrawString($"Ngày: {dtpDate.Value.ToShortDateString()}", fontNormal, Brushes.Black, left + 400, top)
                                          top += lineHeight * 2
 
-                                         ' Table header
+
                                          g.DrawString("STT", fontHeader, Brushes.Black, left, top)
                                          g.DrawString("Sản phẩm", fontHeader, Brushes.Black, left + 40, top)
                                          g.DrawString("Số lượng", fontHeader, Brushes.Black, left + 380, top)
@@ -361,7 +361,7 @@ Public Class frmExportOrder
                                          g.DrawString("Thành tiền", fontHeader, Brushes.Black, left + 580, top)
                                          top += lineHeight
 
-                                         ' Items
+
                                          Dim idx As Integer = 1
                                          For Each det In items
                                              Dim p = products.FirstOrDefault(Function(x) x.Id = det.Product_Id)
@@ -406,7 +406,7 @@ Public Class frmExportOrder
             If dgvExportItems.Columns.Contains("UnitPrice") Then dgvExportItems.Columns("UnitPrice").HeaderText = "Đơn giá"
             If dgvExportItems.Columns.Contains("TotalPrice") Then dgvExportItems.Columns("TotalPrice").HeaderText = "Thành tiền"
         Catch
-            ' ignore
+
         End Try
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click

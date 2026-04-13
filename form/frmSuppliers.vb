@@ -21,7 +21,7 @@
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Try
-            ' Basic validation
+
             If String.IsNullOrWhiteSpace(txtName.Text) Then
                 MessageBox.Show("Vui lòng nhập tên nhà cung cấp")
                 Return
@@ -135,7 +135,7 @@
             Return
         End If
 
-        ' Read Id
+
         Try
             If dgvSuppliers.Columns.Contains("Id") Then
                 Dim idx = dgvSuppliers.Columns("Id").Index
@@ -160,7 +160,7 @@
             selectedSupplierId = Guid.Empty
         End Try
 
-        ' Populate fields
+
         Try
             If dgvSuppliers.Columns.Contains("Name") Then
                 Dim idx = dgvSuppliers.Columns("Name").Index
@@ -195,7 +195,7 @@
             End If
 
         Catch
-            ' ignore
+
         End Try
     End Sub
 
@@ -236,7 +236,7 @@
             If dgvSuppliers.Columns.Contains("Address") Then dgvSuppliers.Columns("Address").HeaderText = "Địa chỉ"
             If dgvSuppliers.Columns.Contains("Created_At") Then dgvSuppliers.Columns("Created_At").HeaderText = "Ngày tạo"
         Catch
-            ' ignore
+
         End Try
     End Sub
 

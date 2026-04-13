@@ -58,7 +58,7 @@
             Label3.Text = ""
             Label4.Text = ""
             Label5.Text = ""
-            ' Validate required fields
+
             If String.IsNullOrWhiteSpace(txtName.Text) Then
                 Label2.Text = "Vui lòng nhập tên khách hàng"
                 isValid = False
@@ -80,7 +80,7 @@
             End If
 
             If Not isValid Then Exit Sub
-            ' Build customer entity from form inputs
+
             Dim customer As New Customer()
             customer.Id = Guid.NewGuid()
             customer.Name = txtName.Text.Trim()
@@ -90,7 +90,7 @@
             customer.Created_At = DateTime.Now
             customer.is_deleted = False
 
-            ' Insert into database using repository
+
             Dim repo As New Repository()
             repo.Insert(Of Customer)(customer)
 
@@ -147,7 +147,7 @@
             Return
         End If
 
-        ' Read Id if column exists
+
         Try
             If dgvCustomers.Columns.Contains("Id") Then
                 Dim idx = dgvCustomers.Columns("Id").Index
@@ -172,7 +172,7 @@
             selectedCustomerId = Guid.Empty
         End Try
 
-        ' Populate fields from row if columns exist
+
         Try
             If dgvCustomers.Columns.Contains("Name") Then
                 Dim idx = dgvCustomers.Columns("Name").Index
@@ -207,7 +207,7 @@
             End If
 
         Catch
-            ' ignore
+
         End Try
     End Sub
 
@@ -223,7 +223,7 @@
 
             Dim filters As New Dictionary(Of String, String)()
             filters.Add("Name", key)
-            ' Search currently uses column names; adjust if needed
+
 
             Dim list = repo.Search(Of Customer)(filters)
             dgvCustomers.DataSource = list
@@ -260,18 +260,18 @@
             If dgvCustomers.Columns.Contains("Address") Then dgvCustomers.Columns("Address").HeaderText = "Địa chỉ"
             If dgvCustomers.Columns.Contains("Created_At") Then dgvCustomers.Columns("Created_At").HeaderText = "Ngày tạo"
         Catch
-            ' ignore
+
         End Try
     End Sub
 
-    ' Draw colored rounded border for tblMain (#60A5FA)
+
     Private Sub tblMain_Paint(sender As Object, e As PaintEventArgs) Handles tblMain.Paint
         Try
             Dim g = e.Graphics
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias
 
             Dim r As New System.Drawing.Rectangle(1, 1, Math.Max(0, tblMain.Width - 3), Math.Max(0, tblMain.Height - 3))
-            Dim borderColor As System.Drawing.Color = System.Drawing.Color.FromArgb(96, 165, 250) ' #60A5FA
+            Dim borderColor As System.Drawing.Color = System.Drawing.Color.FromArgb(96, 165, 250)
             Dim radius As Integer = 8
 
             Using path As New System.Drawing.Drawing2D.GraphicsPath()
@@ -287,7 +287,7 @@
                 End Using
             End Using
         Catch
-            ' ignore painting errors
+
         End Try
     End Sub
 

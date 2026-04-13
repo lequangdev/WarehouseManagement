@@ -420,7 +420,7 @@ Partial Class frmCustomer
         Button1.BackColor = Color.FromArgb(CByte(14), CByte(120), CByte(255))
         Button1.FlatAppearance.BorderSize = 0
         Button1.FlatStyle = FlatStyle.Flat
-        Button1.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
+        Button1.Font = New Font("Segoe UI Semibold", 9.0F, FontStyle.Bold)
         Button1.ForeColor = Color.White
         Button1.Location = New Point(447, 170)
         Button1.Name = "Button1"

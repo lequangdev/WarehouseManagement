@@ -1,4 +1,4 @@
-Imports System.Drawing.Drawing2D
+﻿Imports System.Drawing.Drawing2D
 
 Public Class frmUserLogin
 
@@ -9,7 +9,7 @@ Public Class frmUserLogin
     End Sub
 
     Private Sub ApplyRoundedStyles()
-        ' Không bo góc form/panel, chỉ giữ màu nền
+
         panelLogin.BackColor = Color.FromArgb(8, 18, 50)
     End Sub
 
